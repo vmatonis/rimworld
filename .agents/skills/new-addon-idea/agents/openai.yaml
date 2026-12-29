@@ -1,0 +1,4 @@
+interface:
+  display_name: "New RimWorld Add-on Idea"
+  short_description: "Open a GitHub issue and build a RimWorld mod"
+  default_prompt: "Use $new-addon-idea to file a GitHub issue and implement my RimWorld mod idea."

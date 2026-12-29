@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Version>1.0.1</Version>
+    <Authors>RimPalette Contributors</Authors>
+    <RootNamespace>RimPalette</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <DebugType>embedded</DebugType>
+    <GameManaged Condition="'$(GameManaged)' == ''">$(RIMWORLD_MANAGED)</GameManaged>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/*.cs;../Search/*.cs" />
+    <Reference Include="Assembly-CSharp;UnityStubs;Waylith.UnityCompat;Brutal.Core.Maths;Brutal.Core.Numerics;Brutal.Core.Common">
+      <HintPath>$(GameManaged)/%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CheckGame" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(GameManaged)/Assembly-CSharp.dll')" Text="Set RIMWORLD_MANAGED to the RimWorld 1.7 assembly directory." />
+  </Target>
+</Project>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RP_Pause>Pause while the palette is open</RP_Pause>
+  <RP_Timings>Log search timings when the palette closes</RP_Timings>
+  <RP_Width>Width</RP_Width>
+  <RP_Rows>Visible results</RP_Rows>
+  <RP_Opacity>Background opacity</RP_Opacity>
+  <RP_History>Recent commands to remember</RP_History>
+  <RP_Clear>Clear recent commands</RP_Clear>
+  <RP_Reset>Restore default settings</RP_Reset>
+  <RP_Empty>No matching commands. Try a shorter search or another category.</RP_Empty>
+  <RP_Stale>This command is no longer available.</RP_Stale>
+  <RP_Unavailable>Unavailable</RP_Unavailable>
+  <RP_Help>Search all commands, or use a prefix to narrow your search.</RP_Help>
+  <RP_Categories>&gt; Architect    @ Colonists    # Objects    ! Dashboard    / Navigation    ? Research    + Bills    . Selection</RP_Categories>
+  <RP_Favorite>Toggle favorite</RP_Favorite>
+  <RP_Back>Back</RP_Back>
+  <RP_Run>Run</RP_Run>
+  <RP_Next>Open</RP_Next>
+  <RP_Close>Close</RP_Close>
+  <RP_Footer>↑ ↓ Navigate     Tab Complete     Shift+Enter Favorite</RP_Footer>
+</LanguageData>

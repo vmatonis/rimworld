@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <KeyBindingCategoryDef>
+    <defName>RimPalette</defName>
+    <label>RimPalette</label>
+    <description>Hold both modifiers and press the trigger to open RimPalette.</description>
+    <!-- A chord component must never conflict with single-key Architect shortcuts. -->
+    <isGameUniversal>false</isGameUniversal>
+  </KeyBindingCategoryDef>
+  <KeyBindingDef>
+    <defName>RimPalette_Trigger</defName>
+    <category>RimPalette</category>
+    <label>palette trigger</label>
+    <defaultKeyCodeA>P</defaultKeyCodeA>
+  </KeyBindingDef>
+  <KeyBindingDef Class="RimPalette.PrimaryBinding">
+    <defName>RimPalette_Primary</defName>
+    <category>RimPalette</category>
+    <label>primary modifier</label>
+  </KeyBindingDef>
+  <KeyBindingDef>
+    <defName>RimPalette_Secondary</defName>
+    <category>RimPalette</category>
+    <label>secondary modifier</label>
+    <defaultKeyCodeA>LeftShift</defaultKeyCodeA>
+    <defaultKeyCodeB>RightShift</defaultKeyCodeB>
+  </KeyBindingDef>
+</Defs>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Source/Search/Search.csproj" />
+    <Compile Include="../Source/Shared/Registry.cs" Link="Registry.cs" />
+    <Compile Include="../Source/Mod/Providers/ArchitectIndex.cs;../Source/Mod/Providers/ArchitectTerms.cs" />
+  </ItemGroup>
+</Project>

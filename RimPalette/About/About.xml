@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>RimPalette</name>
+  <author>RimPalette Contributors</author>
+  <modVersion>1.0.1</modVersion>
+  <packageId>rimpalette.core</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <description>Search your colony and run native commands from one keyboard palette. Open with Command+Shift+P on macOS or Control+Shift+P on Windows and Linux. Search for buildings, pawns, supplies, research, bills and more. No dependencies.</description>
+</ModMetaData>
