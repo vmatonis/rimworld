@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Do It Now</name>
+  <author>Do It Now Contributors</author>
+  <modVersion>0.1.0</modVersion>
+  <packageId>vmatonis.doitnow</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <description>Select a blueprint, workbench or other task and click Do it now. The most skilled eligible colonist takes the job, with the nearest winning ties. The task stays urgent through interruptions until it finishes or you click Cancel priority. Your Work tab settings stay intact. No dependencies.</description>
+</ModMetaData>

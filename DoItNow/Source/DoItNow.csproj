@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DoItNow.Tests" />
+  </ItemGroup>
+  <Target Name="Package" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <Stage>$(IntermediateOutputPath)package</Stage>
+      <Package>../dist/DoItNow-$(Version).zip</Package>
+    </PropertyGroup>
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Stage)/DoItNow/Assemblies" />
+    <Copy SourceFiles="../About/About.xml" DestinationFolder="$(Stage)/DoItNow/About" />
+    <Copy SourceFiles="../Languages/English/Keyed/DoItNow.xml" DestinationFolder="$(Stage)/DoItNow/Languages/English/Keyed" />
+    <Copy SourceFiles="../README.md" DestinationFolder="$(Stage)/DoItNow" />
+    <MakeDir Directories="../dist" />
+    <ZipDirectory SourceDirectory="$(Stage)" DestinationFile="$(Package)" Overwrite="true" />
+  </Target>
+</Project>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Keep stock IDs valid. Unnamed SongDefs derive their IDs from the clip filename. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/SongDef[starts-with(clipPath, 'Songs/') and not(playOnMap)]</xpath>
+    <value><playOnMap>false</playOnMap></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/SongDef[starts-with(clipPath, 'Songs/')]/playOnMap[. != 'false']</xpath>
+    <value><playOnMap>false</playOnMap></value>
+  </Operation>
+
+  <!-- The menu loops EntrySong. Credits and scripted sequences bypass map selection. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/SongDef[defName='EntrySong']/clipPath</xpath>
+    <value><clipPath>Hearthlight/ALightInTheWindow</clipPath></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/SongDef[defName='EndCreditsSong' or defName='ArchonexusVictorySong' or defName='AnomalyCreditsSong' or defName='OdysseyCreditsSong']/clipPath</xpath>
+    <value><clipPath>Hearthlight/AllTheWayHome</clipPath></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/SongDef[defName and starts-with(clipPath, 'Songs/') and tense='true']/clipPath</xpath>
+    <value><clipPath>Hearthlight/VioletPatrol</clipPath></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/SongDef[defName and starts-with(clipPath, 'Songs/')]/clipPath</xpath>
+    <value><clipPath>Hearthlight/GlowcapGrotto</clipPath></value>
+  </Operation>
+</Patch>

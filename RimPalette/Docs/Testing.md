@@ -8,7 +8,7 @@ After building and packaging, point `RIMWORLD_MANAGED` at the installed director
 
 ```sh
 dotnet run --project Tests -c Release -- \
-  --package dist/RimPalette-1.0.1.zip --managed "$RIMWORLD_MANAGED"
+  --package dist/RimPalette-1.0.2.zip --managed "$RIMWORLD_MANAGED"
 dotnet run --project Benchmarks -c Release
 ```
 
@@ -34,6 +34,7 @@ printf 'Disposable profile %s\n' "$test_data"
 | Area | Steps and expected behavior |
 | --- | --- |
 | Opening and input | Test both sides of Command on macOS or Control elsewhere, both Shift keys and P. Each chord opens exactly one focused palette. Plain P retains vanilla Misc12 behavior where available. Rebind all three actions in the isolated profile and repeat. Check a text field and modal dialogs for shortcut conflicts. |
+| God mode | Enable god mode on a colony map and open the palette. Search for an unresearched building and a compatible material with zero stock, both directly and via the material menu. Verify native instant placement. Disable god mode and check that research and stock restrictions return. Repeat the targeting and text-entry checks in both modes. |
 | Window and settings | Test default width, ten rows, 96% opacity and forced pause. Try the smallest and largest available UI scales, windowed and fullscreen. Check clipping, focus, descriptions, highlights, keyboard hints and icon alignment. Change settings, restart and verify they persist. |
 | Navigation | Use arrows, mouse wheel, click, autocomplete, favorites, back and cancel. No input should pan the map behind the window. Repeat while paused and at multiple speeds. Selection and speed survive cancellation. Commands that change either should keep the intended change. |
 | Search | Run `solgen`, `pwc`, `rbench`, `geoth`, `@ shooting >= 12`, `# steel`, `! power`, `/ research`. Check empty search, a typo, a malformed comparison and sorting for `@ best shooter`. Confirm favorites and usage survive a restart. |

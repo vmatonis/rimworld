@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GameManaged>$(RIMWORLD_MANAGED)</GameManaged>
+    <GameManaged Condition="'$(GameManaged)' == '' and $([MSBuild]::IsOSPlatform('OSX'))">$(HOME)/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Contents/MacOS</GameManaged>
+    <GameManaged Condition="'$(GameManaged)' == '' and $([MSBuild]::IsOSPlatform('Linux'))">$(HOME)/.local/share/Steam/steamapps/common/RimWorld</GameManaged>
+    <GameManaged Condition="'$(GameManaged)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">$(MSBuildProgramFiles32)/Steam/steamapps/common/RimWorld</GameManaged>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp;UnityStubs;Waylith.UnityCompat;Brutal.Core.Maths;Brutal.Core.Numerics;Brutal.Core.Common">
+      <HintPath>$(GameManaged)/%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CheckGame" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(GameManaged)/Assembly-CSharp.dll') or !Exists('$(GameManaged)/UnityStubs.dll')"
+           Text="Set RIMWORLD_MANAGED to the directory containing RimWorld 1.7's Assembly-CSharp.dll and UnityStubs.dll." />
+  </Target>
+</Project>

@@ -4,7 +4,10 @@ Each mod lives in its own folder. Open the mod’s README for controls, installa
 
 | Mod | What it does | RimWorld | Status |
 | --- | --- | --- | --- |
-| [RimPalette](RimPalette/) | Search a colony and run commands from the keyboard. Try `solgen` to place a solar generator or `@ best doctor` to find a medic. | 1.7 | [1.0.1 release candidate](RimPalette/Docs/Release.md) |
+| [RimPalette](RimPalette/) | Search a colony and run commands from the keyboard. Try `solgen` to place a solar generator or `@ best doctor` to find a medic. | 1.7 | [1.0.2 release candidate](RimPalette/Docs/Release.md) |
+| [Build Bills](BuildBills/) | Plan a floor or building and automatically queue the missing materials at your workbenches. | 1.7 | [0.1.0 playtest](https://github.com/vmatonis/rimworld/issues/1) |
+| [Do It Now](DoItNow/) | Prioritize a selected task and send the most skilled available colonist. Keep it urgent until finished or canceled. | 1.7 | [0.1.0 playtest](https://github.com/vmatonis/rimworld/issues/2) |
+| [Hearthlight](Hearthlight/) | Replace the background score with ten cozy instrumentals for the menu, colony life, danger and credits. | 1.7 | [0.1.0 playtest](https://github.com/vmatonis/rimworld/issues/3) |
 
 ## Build RimPalette
 

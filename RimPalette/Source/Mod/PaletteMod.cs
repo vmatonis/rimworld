@@ -113,7 +113,7 @@ public sealed class PaletteInput : MonoBehaviour
 
     internal static bool MapReady => Current.ProgramState == ProgramState.Playing &&
         Current.Game is { PlayerHasControl: true } && Find.CurrentMap is { Disposed: false } &&
-        !Find.TilePicker.Active && WorldRendererUtility.DrawingMap && !Find.Targeter.IsTargeting && !TutorSystem.TutorialMode && !DebugSettings.godMode;
+        !Find.TilePicker.Active && WorldRendererUtility.DrawingMap && !Find.Targeter.IsTargeting && !TutorSystem.TutorialMode;
 
     public void OnGUI()
     {

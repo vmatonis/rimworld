@@ -23,7 +23,7 @@ internal sealed class Architect : ICommandProvider
         {
             try
             {
-                if (stuff.IsStuff && map.listerThings.ThingsOfDef(stuff).Any(t => Visibility.CanSee(t, map)))
+                if (stuff.IsStuff && MaterialAvailable(map, stuff))
                     index.AddMaterial(stuff, stuff.label, stuff.LabelAsStuff);
             }
             catch (Exception e) { RimPaletteAPI.Error($"Material {stuff.defName}", e); }
@@ -127,7 +127,7 @@ internal sealed class Architect : ICommandProvider
         {
             if (c.Map == null || !cat.Visible || c.Game.Rules?.DesignatorAllowed(tool) == false ||
                 !TutorSystem.AllowAction(tool.TutorTagSelect)) return "Placement restricted";
-            if (def is { IsResearchFinished: false })
+            if (!DebugSettings.godMode && def is { IsResearchFinished: false })
                 return "Research needed · " + string.Join(", ", def.researchPrerequisites.Where(p => !p.IsFinished && Research.Visible(p)).Select(p => p.label));
             if (!tool.Visible || tool.Disabled) return tool.disabledReason ?? "Tool unavailable";
             if (material && !Materials(c.Map, (ThingDef)def!).Any()) return "No compatible materials on this map";
@@ -162,9 +162,13 @@ internal sealed class Architect : ICommandProvider
         string.Join("  ·  ", def.CostListAdjusted(stuff, errorOnNullStuff: false)
             .Select(item => $"{item.count} {item.thingDef?.label ?? "material"}"));
 
+    // God mode can place without stock. Keep discovery checks and actual stack counts separate.
+    private static bool MaterialAvailable(Map map, ThingDef stuff) => DebugSettings.godMode
+        ? Visibility.Discoverable(stuff)
+        : map.listerThings.ThingsOfDef(stuff).Any(t => Visibility.CanSee(t, map));
+
     private static IEnumerable<ThingDef> Materials(Map map, ThingDef def) =>
-        map.resourceCounter.AllCountedAmounts.Keys.Where(s => s.IsStuff && s.stuffProps.CanMake(def) &&
-            map.listerThings.ThingsOfDef(s).Any(t => Visibility.CanSee(t, map)));
+        map.resourceCounter.AllCountedAmounts.Keys.Where(s => s.IsStuff && s.stuffProps.CanMake(def) && MaterialAvailable(map, s));
 
     private static IEnumerable<PaletteCommand> Options(string id, Designator_Build tool, ThingDef def, Map map,
         Func<CommandContext, string?> reason)

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Build Bills</name>
+  <author>Build Bills Contributors</author>
+  <modVersion>0.1.0</modVersion>
+  <packageId>vmatonis.buildbills</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <description>Plan a floor or building and your workbenches will receive bills for the missing materials. Build Bills adjusts orders as plans change and leaves your own bills alone. All supported materials are on by default, including advanced components. Turn individual categories off in Mod Settings to conserve supplies.</description>
+</ModMetaData>

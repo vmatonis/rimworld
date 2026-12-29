@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DIN_Now>Do it now</DIN_Now>
+  <DIN_Cancel>Cancel priority</DIN_Cancel>
+  <DIN_Explain>Prioritize {0}. Send the most skilled eligible colonist now, choosing the closest on a tie. Retry until complete or canceled.</DIN_Explain>
+  <DIN_Stop>Stop prioritizing {0}. Leave the original task in place.</DIN_Stop>
+  <DIN_Working>{0} is assigned.</DIN_Working>
+  <DIN_Waiting>Waiting for an eligible colonist, access or supplies. Will retry automatically.</DIN_Waiting>
+  <DIN_Sent>{0} assigned to {1}.</DIN_Sent>
+  <DIN_Pending>{0} is urgent. Waiting for a worker or supplies.</DIN_Pending>
+  <DIN_Canceled>Priority canceled for {0}.</DIN_Canceled>
+  <DIN_Build>construction</DIN_Build>
+  <DIN_Haul>hauling</DIN_Haul>
+  <DIN_Repair>repairs</DIN_Repair>
+  <DIN_Fix>fixing a breakdown</DIN_Fix>
+  <DIN_Deconstruct>deconstruction</DIN_Deconstruct>
+  <DIN_Uninstall>uninstalling</DIN_Uninstall>
+  <DIN_Flick>flicking the switch</DIN_Flick>
+  <DIN_Mine>mining</DIN_Mine>
+  <DIN_Cut>plant cutting</DIN_Cut>
+  <DIN_Harvest>harvesting</DIN_Harvest>
+  <DIN_Clean>cleaning</DIN_Clean>
+  <DIN_Bill>the production bill</DIN_Bill>
+</LanguageData>

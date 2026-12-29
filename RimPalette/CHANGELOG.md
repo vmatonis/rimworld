@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 · God mode
+
+- The shortcut now opens RimPalette in god mode, and enabling god mode keeps an open palette available.
+- Architect now allows placement without completed research or stocked materials in god mode. Normal play keeps its existing restrictions.
+
 ## 1.0.1 · Better search and grouping
 
 - Ranked exact names, everyday synonyms, word matches and abbreviations ahead of spelling corrections. Removed scattered-letter matches. Favorites, recent use and availability still sort similar results.

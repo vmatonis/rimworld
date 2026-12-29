@@ -2,13 +2,13 @@
 
 RimPalette brings colony search and native game actions into one keyboard palette for RimWorld 1.7. Open it on a colony map with **⌘ Shift P** on macOS or **Ctrl Shift P** on Windows and Linux. Type `solgen` and press Enter to choose a solar generator, or try `@ best shooter` to find your strongest marksman.
 
-**1.0.1 release candidate** · `rimpalette.core` · RimPalette Contributors · MIT
+**1.0.2 release candidate** · `rimpalette.core` · RimPalette Contributors · MIT
 
 ## Install and activate
 
 1. Extract the ZIP into the game's `Mods` folder. The file `Mods/RimPalette/About/About.xml` should exist. On macOS, the folder is inside the application bundle at `RimWorld.app/Mods`.
 2. Start RimWorld, enable **RimPalette** in Mods after Core and apply the changes. Restart when prompted. No Harmony or external search library is required.
-3. Open a colony. Use the shortcut while the map has focus. The palette stays closed during tutorials, god mode, targeting, modal dialogs and text entry.
+3. Open a colony. Use the shortcut while the map has focus, including in god mode. The palette stays closed during tutorials, targeting, modal dialogs and text entry.
 
 The build and installation scripts leave your active mods list alone. For updates, replace only the RimPalette directory. To uninstall, disable the mod and remove that directory after exiting the game. Settings live in the native mod settings file. RimPalette adds no saved colony components. Test on a disposable colony before relying on this candidate in an important save.
 
@@ -49,7 +49,7 @@ Hover for details. Orange text explains unavailable results. Empty searches favo
 
 Search `floor` and open **Floor** to browse available flooring, including modded floors. Type within the menu to narrow the choices, for example `tile` or `carpet`. Search `remove floor` or `paint floor` for those tools.
 
-Search `wall` or `door` to choose a material. For direct placement, try `wood floor`, `wood wall` or `steel door`. The material must be visible on the map and compatible with the building. Check the cost and any research requirements on the result. You still choose cells on the map with the native tool.
+Search `wall` or `door` to choose a material. For direct placement, try `wood floor`, `wood wall` or `steel door`. In normal play, the material must be visible on the map and compatible with the building. In god mode, Architect allows discovered, compatible materials even with zero stock and skips research requirements. You still choose cells on the map with the native tool. Selection actions under `.` stay hidden while developer gizmos are enabled.
 
 For research, open a project and choose **Start** or **View**. For bills, choose a recipe, worktable and repetition count, then confirm. The displayed output is the combined yield for those repetitions. **Configure in Bills** adds one repetition and opens the native settings dialog. Closing that dialog leaves the added bill in place.
 
@@ -74,6 +74,6 @@ Install the .NET 10 SDK and RimWorld 1.7. From the `RimPalette/` directory, run 
 .\build.ps1 -Managed 'D:\SteamLibrary\steamapps\common\RimWorld' -Mods 'D:\Games\Mods' -Deploy
 ```
 
-Steam discovery checks default roots and `steamapps/libraryfolders.vdf`. Override with `--game` / `-Game` for the installation or application bundle, `--managed` / `-Managed` for the directory containing Assembly-CSharp.dll and UnityStubs.dll, and `--mods` / `-Mods` for the parent of RimPalette. The corresponding environment variables are `RIMWORLD_HOME`, `RIMWORLD_MANAGED` and `RIMWORLD_MODS`. Output is `Assemblies/RimPalette.dll` and `dist/RimPalette-1.0.1.zip`. Build intermediates and game binaries stay outside the archive.
+Steam discovery checks default roots and `steamapps/libraryfolders.vdf`. Override with `--game` / `-Game` for the installation or application bundle, `--managed` / `-Managed` for the directory containing Assembly-CSharp.dll and UnityStubs.dll, and `--mods` / `-Mods` for the parent of RimPalette. The corresponding environment variables are `RIMWORLD_HOME`, `RIMWORLD_MANAGED` and `RIMWORLD_MODS`. Output is `Assemblies/RimPalette.dll` and `dist/RimPalette-1.0.2.zip`. Build intermediates and game binaries stay outside the archive.
 
 [Provider API](Docs/API.md) · [Verification checklist](Docs/Testing.md) · [Release report](Docs/Release.md) · [Changes](CHANGELOG.md)

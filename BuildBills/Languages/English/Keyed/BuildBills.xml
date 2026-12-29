@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BuildBills_Auto>Auto · {0}</BuildBills_Auto>
+  <BuildBills_Help>Choose which materials to make for construction. Bills use the normal recipe ingredients and run after existing orders.</BuildBills_Help>
+  <BuildBills_Stone>Cut stone blocks from matching chunks</BuildBills_Stone>
+  <BuildBills_Steel>Smelt steel from slag</BuildBills_Steel>
+  <BuildBills_Components>Make components from steel</BuildBills_Components>
+  <BuildBills_Advanced>Make advanced components from components, steel, plasteel and gold</BuildBills_Advanced>
+  <BuildBills_Chemfuel>Refine chemfuel from wood</BuildBills_Chemfuel>
+  <BuildBills_Patchleather>Make patchleather from other leathers</BuildBills_Patchleather>
+  <BuildBills_Shells>Make shells for traps</BuildBills_Shells>
+  <BuildBills_Tip>Suspend an automatic bill to pause that material. Turning an option off removes its automatic bills when play resumes.</BuildBills_Tip>
+</LanguageData>

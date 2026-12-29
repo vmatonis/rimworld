@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.Loader;
 using System.Xml.Linq;
 
@@ -39,6 +40,38 @@ internal static partial class Program
             {
                 var field = Mod("Providers.Research").GetField("Begin", BindingFlags.Static | BindingFlags.NonPublic);
                 Check(field?.GetValue(null) is Delegate, "Native research entry point changed");
+            });
+            Test("god mode permits unstocked Architect materials while preserving discovery", () =>
+            {
+                var current = Game("Current").GetProperty("Game")!;
+                var godMode = Game("DebugSettings").GetField("godMode")!;
+                var original = (current.GetValue(null), godMode.GetValue(null));
+                try
+                {
+                    var session = RuntimeHelpers.GetUninitializedObject(Game("Game"));
+                    var hidden = Game("Game").GetField("hiddenItemsManager")!;
+                    hidden.SetValue(session, Activator.CreateInstance(hidden.FieldType));
+                    current.SetValue(null, session);
+                    var map = RuntimeHelpers.GetUninitializedObject(Game("Map"));
+                    var global = Enum.Parse(Game("ListerThingsUse"), "Global");
+                    Game("Map").GetField("listerThings")!.SetValue(map, Activator.CreateInstance(Game("ListerThings"), global, null));
+                    var stuff = Activator.CreateInstance(Game("ThingDef"))!;
+                    Game("ThingDef").GetField("selectable")!.SetValue(stuff, true);
+                    var available = Mod("Providers.Architect").GetMethod("MaterialAvailable", BindingFlags.Static | BindingFlags.NonPublic)!;
+                    bool Offered() => available.Invoke(null, [map, stuff]) is true;
+                    godMode.SetValue(null, true);
+                    Check(Offered(), "God mode required stock");
+                    godMode.SetValue(null, false);
+                    Check(!Offered(), "Normal play allowed a stale unstocked choice");
+                    godMode.SetValue(null, true);
+                    Game("ThingDef").GetField("showInSearch")!.SetValue(stuff, false);
+                    Check(!Offered(), "God mode advertised a hidden material");
+                }
+                finally
+                {
+                    current.SetValue(null, original.Item1);
+                    godMode.SetValue(null, original.Item2);
+                }
             });
             Test("Architect identifies native floor terrain without grouping tools or foundations", () =>
             {

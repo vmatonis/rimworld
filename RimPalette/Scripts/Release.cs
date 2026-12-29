@@ -74,7 +74,12 @@ try
     finally { File.Delete(temp); }
 
     Console.WriteLine($"Package     {package}");
-    if (deploy) Deploy(package, GetFullPath(mods));
+    if (deploy)
+    {
+        Deploy(package, GetFullPath(mods));
+        Console.WriteLine($"Restart RimWorld to load {name} {version}.");
+    }
+    else Console.WriteLine($"Packaged {name} {version}. To install it, run ./build.sh --deploy or .\\build.ps1 -Deploy.");
     return 0;
 }
 catch (Exception ex)
@@ -154,7 +159,14 @@ static void Deploy(string package, string mods)
     try
     {
         ZipFile.ExtractToDirectory(package, stage);
-        if (Directory.Exists(target)) Directory.Move(target, previous);
+        if (Directory.Exists(target))
+        {
+            // RimWorld stores the local Workshop association outside the release archive.
+            string workshopId = Combine("About", "PublishedFileId.txt");
+            if (File.Exists(Combine(target, workshopId)))
+                File.Copy(Combine(target, workshopId), Combine(stage, name, workshopId));
+            Directory.Move(target, previous);
+        }
         try { Directory.Move(Combine(stage, name), target); }
         catch
         {

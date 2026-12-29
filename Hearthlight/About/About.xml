@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Hearthlight</name>
+  <author>Hearthlight Contributors</author>
+  <modVersion>0.1.0</modVersion>
+  <packageId>vmatonis.hearthlight</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <description>Ten original instrumentals for a home among the stars. Tend the garden to plucked strings, watch the night sky to soft synths and ride out raids to a quiet pulse. Replaces the background score, including the main menu and credits. Uses the music volume slider. No dependencies.</description>
+</ModMetaData>

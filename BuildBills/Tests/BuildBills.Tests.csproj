@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Source/BuildBills.csproj" />
+    <AssemblyMetadata Include="Managed" Value="$(GameManaged)" />
+  </ItemGroup>
+</Project>

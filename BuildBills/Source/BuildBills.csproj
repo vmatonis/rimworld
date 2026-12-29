@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="BuildBills.Tests" />
+  </ItemGroup>
+  <Target Name="Package" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <Stage>$(IntermediateOutputPath)package</Stage>
+      <Package>../dist/BuildBills-$(Version).zip</Package>
+    </PropertyGroup>
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Stage)/BuildBills/Assemblies" />
+    <Copy SourceFiles="../About/About.xml" DestinationFolder="$(Stage)/BuildBills/About" />
+    <Copy SourceFiles="../Languages/English/Keyed/BuildBills.xml" DestinationFolder="$(Stage)/BuildBills/Languages/English/Keyed" />
+    <Copy SourceFiles="../README.md" DestinationFolder="$(Stage)/BuildBills" />
+    <MakeDir Directories="../dist" />
+    <ZipDirectory SourceDirectory="$(Stage)" DestinationFile="$(Package)" Overwrite="true" />
+  </Target>
+</Project>
