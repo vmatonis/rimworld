@@ -1,0 +1,22 @@
+# Local settings and tools
+.DS_Store
+.idea/
+.vs/
+.tools/
+*.user
+.env
+.env.*
+!.env.example
+
+# Build outputs and packaged mods
+bin/
+obj/
+dist/
+*.pdb
+
+# Local game files
+Assembly-CSharp.dll
+UnityStubs.dll
+Player.log
+Player-prev.log
+*.rws
